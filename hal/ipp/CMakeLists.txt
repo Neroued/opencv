@@ -38,10 +38,14 @@ endif()
 target_include_directories(ipphal PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 ocv_warnings_disable(CMAKE_CXX_FLAGS -Wno-suggest-override)
 
+set(_opencv_root "${OpenCV_SOURCE_DIR}")
+if(NOT _opencv_root)
+  get_filename_component(_opencv_root "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+endif()
 target_include_directories(ipphal PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/src"
-  ${CMAKE_SOURCE_DIR}/modules/core/include
-  ${CMAKE_SOURCE_DIR}/modules/imgproc/include
+  "${_opencv_root}/modules/core/include"
+  "${_opencv_root}/modules/imgproc/include"
   ${IPP_INCLUDE_DIRS}
 )
 
